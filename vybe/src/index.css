@@ -1,0 +1,215 @@
+@import "@fontsource-variable/inter/index.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background-color: theme('colors.vybe.paper');
+  color: theme('colors.vybe.ink');
+  font-family: 'Inter Variable', system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #D6D3D1;
+  border-radius: 8px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #A8A29E;
+}
+
+.container-vybe {
+  width: 100%;
+  max-width: 1504px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 20px;
+  padding-right: 20px;
+}
+
+@media (min-width: 768px) {
+  .container-vybe {
+    padding-left: clamp(36px, 5vw, 80px);
+    padding-right: clamp(36px, 5vw, 80px);
+  }
+}
+
+.line-clamp-1 {
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 1;
+}
+.line-clamp-2 {
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.wordmark {
+  display: inline-flex;
+  align-items: center;
+  font-size: 32px;
+  font-weight: 950;
+  line-height: 1;
+  letter-spacing: -.065em;
+  transform: skew(-10deg) scaleX(1.07);
+  transform-origin: left;
+}
+
+.wordmark::after {
+  content: "";
+  width: .18em;
+  height: .72em;
+  margin-left: .13em;
+  background: theme('colors.vybe.orange');
+  transform: skew(-12deg);
+}
+
+.nav-item[aria-current="page"] {
+  position: relative;
+}
+
+.nav-item[aria-current="page"]::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -8px;
+  height: 2px;
+  background: theme('colors.vybe.orange');
+}
+
+.campaign {
+  position: relative;
+  isolation: isolate;
+  height: clamp(470px, 39.5vw, 685px);
+  background: #0e0d0c;
+  color: #fff;
+}
+
+.campaign-photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  object-fit: cover;
+  object-position: 74% center;
+}
+
+.campaign-copy {
+  margin-block: auto;
+  padding-top: clamp(24px, 3vw, 50px);
+}
+
+.campaign-copy h1 {
+  font-size: clamp(72px, 7.2vw, 124px);
+  font-weight: 720;
+  line-height: .94;
+  letter-spacing: -.052em;
+  margin: .22em 0;
+}
+
+.store-title {
+  font-size: clamp(27px, 2.75vw, 42px);
+  line-height: 1.1;
+  letter-spacing: -.045em;
+  font-weight: 680;
+}
+
+.studio {
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background-color: #eceae8;
+  border-radius: 12px;
+}
+
+.studio-photo {
+  width: 79%;
+  aspect-ratio: 1;
+  background-size: 300% 300%;
+  mask-image: linear-gradient(transparent, black 2%, black 98%, transparent),
+              linear-gradient(to right, transparent, black 3%, black 97%, transparent);
+  mask-composite: intersect;
+  transition: transform .45s ease;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .group:hover .studio-photo {
+    transform: scale(1.045);
+  }
+}
+
+@media (max-width: 970px) {
+  .campaign-photo {
+    object-position: 62% center;
+    mask-image: linear-gradient(to right, transparent, black 60%);
+  }
+}
+
+@media (max-width: 767px) {
+  .wordmark { font-size: 27px; }
+  .campaign { height: clamp(555px, 134vw, 640px); }
+  .campaign-photo {
+    height: 65%;
+    object-position: 94% center;
+    mask-image: linear-gradient(black 48%, transparent);
+  }
+  .campaign-copy {
+    margin: auto 0 20px;
+    padding: 0;
+    text-shadow: 0 1px 8px #0006;
+  }
+  .campaign-copy a { text-shadow: none; }
+  .campaign-copy h1 { font-size: clamp(52px, 15vw, 76px); }
+  .studio { border-radius: 9px; }
+  .studio-photo { width: 75%; }
+}
+
+.product-card { container-type: inline-size; }
+
+@container (max-width: 235px) {
+  .product-meta {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .product-sale {
+    top: 8px;
+    left: 8px;
+    font-size: 10px;
+    padding: 3px 6px;
+  }
+  .product-save {
+    top: 0;
+    right: 0;
+  }
+  .studio-photo {
+    width: 74%;
+    translate: 0 6%;
+  }
+}
+
+@container (max-width: 155px) {
+  .studio-photo {
+    width: 69%;
+    translate: 0 10%;
+  }
+}

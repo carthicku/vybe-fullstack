@@ -1,0 +1,27 @@
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Dependencies, caches and build output
+node_modules/
+dist/
+dist-ssr/
+.venv*/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Local data and logs
+*.db
+*.sqlite*
+*.log
+.DS_Store
+Thumbs.db
